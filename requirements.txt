@@ -1,0 +1,3 @@
+# Standard library only for offline fixture mode.
+# Optional for live AWS/Terraform inspection helpers:
+# boto3>=1.34.0

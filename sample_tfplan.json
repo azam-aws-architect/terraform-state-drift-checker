@@ -1,0 +1,35 @@
+{
+    "format_version": "1.2",
+    "resource_changes": [
+      {
+        "address": "aws_security_group.web_sg",
+        "type": "aws_security_group",
+        "drift_detected": true,
+        "change": {
+          "actions": ["update"],
+          "after": {
+            "ingress": [
+              {
+                "from_port": 22,
+                "to_port": 22,
+                "cidr_blocks": ["0.0.0.0/0"]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "address": "aws_db_instance.app_db",
+        "type": "aws_db_instance",
+        "drift_detected": false,
+        "change": {
+          "actions": ["delete", "create"],
+          "after": {
+            "encrypted": false,
+            "owner_email": "ops@example.com",
+            "arn": "arn:aws:rds:ca-central-1:123456789012:db:app-db"
+          }
+        }
+      }
+    ]
+  }
